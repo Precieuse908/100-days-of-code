@@ -1,0 +1,51 @@
+from turtle import Turtle, Screen
+import random
+
+
+screen = Screen()
+screen.setup(500, 400)
+user_bet = screen.textinput(title="Make your bet", prompt="Which turtle will win the race? Enter a color: ")
+is_race_on = False
+turtle0 = Turtle()
+turtle0.hideturtle()
+turtle1 = Turtle(shape='turtle')
+turtle2 = Turtle(shape='turtle')
+turtle3 = Turtle(shape='turtle')
+turtle4 = Turtle(shape='turtle')
+turtle5 = Turtle(shape='turtle')
+turtle6 = Turtle(shape='turtle')
+
+turtles = [turtle1, turtle2, turtle3, turtle4, turtle5, turtle6]
+colors = ['red', 'orange', 'yellow', 'Blue', 'green', 'purple']
+y_position = -75
+for turtle_number in range(len(turtles)):
+    turtles[turtle_number].penup()
+    turtles[turtle_number].color(colors[turtle_number])
+    turtles[turtle_number].goto(-230, y_position)
+    y_position += 30
+
+if user_bet:
+    is_race_on = True
+
+while is_race_on:
+    for runner in turtles:
+        random_speed = random.randint(0,10)
+        runner.forward(random_speed)
+
+        turtle_pos = runner.pos()[0]
+        if turtle_pos >=230:
+            winner = turtles.index(runner)
+            is_race_on = False
+
+if colors[winner] == user_bet.lower():
+    turtle0.write(f"You Won. {colors[winner].upper()} is the winner", align="center", font=("Arial", 14, "bold"))
+
+else:
+    turtle0.write(f"You lose. {colors[winner].upper()} is the winner", align="center", font=("Arial", 14, "bold"))
+
+
+
+
+
+
+screen.exitonclick()
